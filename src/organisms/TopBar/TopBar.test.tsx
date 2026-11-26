@@ -81,4 +81,27 @@ describe("TopBar", () => {
     expect(header).toHaveClass("pl-[72px]");
     expect(header).toHaveClass("md:px-6");
   });
+
+  it("the refresh button keeps 'Actualizar datos' as its accessible name and is a 40px icon-only target below md", () => {
+    render(<TopBar stationName="X" onRefresh={vi.fn()} />);
+    const button = screen.getByRole("button", { name: "Actualizar datos" });
+    expect(button).toHaveClass("max-md:size-10");
+    expect(screen.getByText("Actualizar datos")).toHaveClass("sr-only", "md:not-sr-only");
+  });
+
+  it("the status label is visually hidden below md but still in the DOM for screen readers", () => {
+    render(<TopBar stationName="X" lastUpdatedLabel="Actualizado hace 2 min" />);
+    expect(screen.getByText("Actualizado hace 2 min")).toHaveClass("sr-only", "md:not-sr-only");
+  });
+
+  it("wraps middleContent in a non-wrapping, shrinkable container that is transparent on md+", () => {
+    render(<TopBar stationName="X" middleContent={<a href="#">Volver a Fluxer</a>} />);
+    const wrapper = screen.getByText("Volver a Fluxer").parentElement;
+    expect(wrapper).toHaveClass("min-w-0", "whitespace-nowrap", "md:contents");
+  });
+
+  it("renders no middleContent wrapper when middleContent is omitted", () => {
+    const { container } = render(<TopBar stationName="X" />);
+    expect(container.querySelector(".md\\:contents")).not.toBeInTheDocument();
+  });
 });

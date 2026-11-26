@@ -47,18 +47,24 @@ export function TopBar({
   return (
     <header
       aria-label={stationName}
-      className="fixed left-0 right-0 top-0 z-10 flex h-14 items-center justify-between gap-4 bg-surface-page/80 pl-[72px] pr-6 shadow-header backdrop-blur-md md:left-[260px] md:px-6"
+      className="fixed left-0 right-0 top-0 z-10 flex h-14 items-center justify-between gap-2 bg-surface-page/80 pl-[72px] pr-3 shadow-header backdrop-blur-md md:left-[260px] md:gap-4 md:px-6"
     >
       <div className="shrink-0">
         {lastUpdatedLabel !== undefined && (
           <div className="flex items-center gap-2">
             <span className={`size-2 rounded-full ${STATUS_DOT_CLASSES[statusTone]}`} />
-            <span className="text-xs font-medium text-text-secondary">{lastUpdatedLabel}</span>
+            <span className="sr-only text-xs font-medium text-text-secondary md:not-sr-only">{lastUpdatedLabel}</span>
           </div>
         )}
       </div>
 
-      {middleContent}
+      {middleContent && (
+        // Below md: takes the free space and clips instead of wrapping/overflowing.
+        // md+: `contents` makes this wrapper vanish so the layout is the original one.
+        <div className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap md:contents">
+          {middleContent}
+        </div>
+      )}
 
       <div className="flex shrink-0 items-center gap-4">
         {onRefresh && (
@@ -67,8 +73,10 @@ export function TopBar({
             icon={<RefreshIcon className={`size-4 ${refreshing ? "animate-spin" : ""}`} />}
             onClick={onRefresh}
             disabled={refreshing}
+            // Below md: icon-only 40px circle; the text stays as the accessible name.
+            className="max-md:size-10 max-md:p-0"
           >
-            Actualizar datos
+            <span className="sr-only md:not-sr-only">Actualizar datos</span>
           </Button>
         )}
       </div>
