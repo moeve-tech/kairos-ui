@@ -104,4 +104,26 @@ describe("TopBar", () => {
     const { container } = render(<TopBar stationName="X" />);
     expect(container.querySelector(".md\\:contents")).not.toBeInTheDocument();
   });
+
+  it("uses the Sidebar's solid dark colour below md and the translucent blurred surface on md+", () => {
+    const { container } = render(<TopBar stationName="X" />);
+    const header = container.querySelector("header");
+    expect(header).toHaveClass("bg-brand-sidebar", "md:bg-surface-page/80", "md:backdrop-blur-md");
+    expect(header).not.toHaveClass("bg-surface-page/80", "backdrop-blur-md");
+  });
+
+  it("forces middleContent descendants white below md only", () => {
+    render(<TopBar stationName="X" middleContent={<a className="text-brand-primary" href="#">Volver a Fluxer</a>} />);
+    const wrapper = screen.getByText("Volver a Fluxer").parentElement;
+    expect(wrapper).toHaveClass("max-md:text-white", "max-md:[&_*]:!text-white");
+  });
+
+  it("the refresh button uses a light translucent treatment below md", () => {
+    render(<TopBar stationName="X" onRefresh={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Actualizar datos" })).toHaveClass(
+      "max-md:!bg-white/15",
+      "max-md:hover:!bg-white/25",
+      "max-md:!shadow-none",
+    );
+  });
 });

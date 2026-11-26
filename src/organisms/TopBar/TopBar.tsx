@@ -30,7 +30,7 @@ export interface TopBarProps {
 }
 
 /**
- * The fixed top bar (56px, with blur), to the right of the sidebar. It no
+ * The fixed top bar (56px; dark sidebar colour below md, translucent blur on md+), to the right of the sidebar. It no
  * longer renders a visible title or an identity avatar - the screen's own
  * `<h1>` is the single source of the title, and the Sidebar is the single
  * source of session identity. The only real content this bar renders is the
@@ -47,7 +47,7 @@ export function TopBar({
   return (
     <header
       aria-label={stationName}
-      className="fixed left-0 right-0 top-0 z-10 flex h-14 items-center justify-between gap-2 bg-surface-page/80 pl-[72px] pr-3 shadow-header backdrop-blur-md md:left-[260px] md:gap-4 md:px-6"
+      className="fixed left-0 right-0 top-0 z-10 flex h-14 items-center justify-between gap-2 bg-brand-sidebar pl-[72px] pr-3 shadow-header md:left-[260px] md:bg-surface-page/80 md:backdrop-blur-md md:gap-4 md:px-6"
     >
       <div className="shrink-0">
         {lastUpdatedLabel !== undefined && (
@@ -61,7 +61,9 @@ export function TopBar({
       {middleContent && (
         // Below md: takes the free space and clips instead of wrapping/overflowing.
         // md+: `contents` makes this wrapper vanish so the layout is the original one.
-        <div className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap md:contents">
+        // Below md the bar is the dark sidebar colour: force every descendant white (`!`
+        // beats consumer colour classes such as `text-brand-primary`); md+ keeps theirs.
+        <div className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap max-md:text-white max-md:[&_*]:!text-white md:contents">
           {middleContent}
         </div>
       )}
@@ -74,7 +76,8 @@ export function TopBar({
             onClick={onRefresh}
             disabled={refreshing}
             // Below md: icon-only 40px circle; the text stays as the accessible name.
-            className="max-md:size-10 max-md:p-0"
+            // Light translucent treatment so it reads on the dark bar (not blue-on-teal).
+            className="max-md:size-10 max-md:p-0 max-md:!bg-white/15 max-md:!shadow-none max-md:hover:!bg-white/25"
           >
             <span className="sr-only md:not-sr-only">Actualizar datos</span>
           </Button>
