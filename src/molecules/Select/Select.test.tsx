@@ -79,4 +79,24 @@ describe("Select", () => {
     expect(container.firstElementChild).toHaveClass("max-w-xs");
     expect(screen.getByLabelText("Cliente")).not.toHaveClass("max-w-xs");
   });
+
+  it("announces the error message with role=alert", () => {
+    render(<Select label="Cliente" options={OPTIONS} error="Selecciona un cliente" />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Selecciona un cliente");
+  });
+
+  it("does not use role=alert for a hint-only message", () => {
+    render(<Select label="Cliente" options={OPTIONS} hint="Opcional" />);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText("Opcional")).toBeInTheDocument();
+  });
+
+  it("accepts a readonly (`as const`) options array", () => {
+    const READONLY_OPTIONS = [
+      { value: "a", label: "Cliente A" },
+      { value: "b", label: "Cliente B" },
+    ] as const;
+    render(<Select label="Cliente" options={READONLY_OPTIONS} />);
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+  });
 });

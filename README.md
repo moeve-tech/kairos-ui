@@ -59,9 +59,9 @@ import { Select } from "@moeve-ui/ui";
 />
 ```
 
-- Options come from `options` (`{ value, label, disabled? }[]`) or from `<option>` children (both can be combined; `options` render first).
+- Options come from `options` (`readonly { value, label, disabled? }[]`, so `as const` arrays work) or from `<option>` children (both can be combined; `options` render first).
 - `label` is optional and linked with `htmlFor`; without it pass `aria-label`.
-- `error` (message) turns the border red, sets `aria-invalid` and is linked via `aria-describedby`; `hint` is helper text shown when there is no error.
+- `error` (message) turns the border red, sets `aria-invalid`, is linked via `aria-describedby` and the message has `role="alert"` so screen readers announce it; `hint` is helper text shown when there is no error.
 - Every native select attribute is forwarded (`value`, `defaultValue`, `onChange`, `name`, `required`, `disabled`, `id`...), except `size`. `onValueChange(value)` is a shortcut over `onChange`.
 
 ## Client-side navigation (`linkComponent`)

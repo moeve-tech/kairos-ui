@@ -12,10 +12,10 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   label?: string;
   /** Helper text under the field. Hidden while `error` is shown. */
   hint?: string;
-  /** Error message: turns the border red, sets `aria-invalid` and is linked via `aria-describedby`. */
+  /** Error message: turns the border red, sets `aria-invalid`, is linked via `aria-describedby` and is announced (`role="alert"`). */
   error?: string;
   /** Options as data. Rendered before `children` when both are passed. */
-  options?: SelectOption[] | null;
+  options?: readonly SelectOption[] | null;
   /** Options as `<option>`/`<optgroup>` elements, for consumers that already build them. */
   children?: ReactNode;
   /** Convenience over `onChange`: receives the selected value directly. */
@@ -88,7 +88,7 @@ export function Select({
         />
       </div>
       {message && (
-        <p id={messageId} className={`text-xs ${error ? "text-danger-dark" : "text-text-tertiary"}`}>
+        <p id={messageId} role={error ? "alert" : undefined} className={`text-xs ${error ? "text-danger-dark" : "text-text-tertiary"}`}>
           {message}
         </p>
       )}
