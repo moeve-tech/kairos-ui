@@ -456,7 +456,7 @@ export function DateRangePicker({
               <button
                 type="button"
                 onClick={handleClear}
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-brand-primary transition-colors hover:bg-brand-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="rounded-md px-3 py-1.5 text-sm font-medium text-brand-text transition-colors hover:bg-brand-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 {l.clear}
               </button>

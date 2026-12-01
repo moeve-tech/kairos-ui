@@ -21,7 +21,7 @@ export interface DecisionFactorRowProps {
 export function DecisionFactorRow({
   label,
   statusText,
-  statusClassName = "text-brand-primary",
+  statusClassName = "text-brand-text",
   value,
   fillClassName = "bg-brand-primary",
   segments = 1,

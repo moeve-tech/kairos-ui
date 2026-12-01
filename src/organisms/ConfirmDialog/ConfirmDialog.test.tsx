@@ -32,6 +32,11 @@ describe("ConfirmDialog", () => {
     expect(screen.getByText("+250L")).toBeInTheDocument();
   });
 
+  it("paints the new price with text-brand-text", () => {
+    render(<ConfirmDialog {...BASE_PROPS} open />);
+    expect(screen.getByText("$23.89")).toHaveClass("text-brand-text");
+  });
+
   it("'Cancelar' calls onClose, 'Confirmar y aplicar' calls onConfirm", () => {
     const onClose = vi.fn();
     const onConfirm = vi.fn();

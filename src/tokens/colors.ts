@@ -15,6 +15,9 @@ export const colors = {
     sidebarHover: "#005a6e",
     accent: "#047dba",
     primary: "#006395",
+    // Small brand-coloured text. Same value as `primary` here; the red brand
+    // preset darkens it so small text meets WCAG AA (4.5:1) on white.
+    text: "#006395",
     logo: "#8af9b5",
   },
   surface: {

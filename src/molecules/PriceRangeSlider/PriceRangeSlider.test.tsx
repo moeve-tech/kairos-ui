@@ -25,6 +25,22 @@ describe("PriceRangeSlider", () => {
     expect(screen.getByText("$23.89")).toBeInTheDocument();
   });
 
+  it("paints the small RECOMENDADO label with text-brand-text and keeps the large price on brand-primary", () => {
+    render(
+      <PriceRangeSlider
+        min={22.19}
+        max={25.19}
+        value={24.1}
+        onChange={() => {}}
+        currentPrice={23.69}
+        recommendedPrice={23.89}
+        currencyFormatter={fmt}
+      />,
+    );
+    expect(screen.getByText("RECOMENDADO")).toHaveClass("text-brand-text");
+    expect(screen.getByText("$23.89")).toHaveClass("text-brand-primary");
+  });
+
   it("is a fully controlled control: moving the input calls onChange with the number, it doesn't change on its own", () => {
     const onChange = vi.fn();
     render(

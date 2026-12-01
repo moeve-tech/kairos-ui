@@ -43,7 +43,7 @@ export function MiniMapCard({ overlayTitle, overlayLinkLabel, competitorCount }:
           <MapPinIcon className="size-3.5" />
           {overlayTitle}
         </div>
-        <p className="text-sm font-semibold text-brand-primary" aria-label={`${overlayLinkLabel} - ${competitorCount} en total`}>
+        <p className="text-sm font-semibold text-brand-text" aria-label={`${overlayLinkLabel} - ${competitorCount} en total`}>
           {overlayLinkLabel}
         </p>
       </div>

@@ -17,4 +17,9 @@ describe("MiniMapCard", () => {
     expect(screen.getByText("Basado en 3 competidores clave")).toBeInTheDocument();
     expect(screen.queryByText("Basado en 3 competidores clave (3)")).not.toBeInTheDocument();
   });
+
+  it("paints the overlay link label with text-brand-text", () => {
+    render(<MiniMapCard overlayTitle="COMPETIDORES DIRECTOS" overlayLinkLabel="Basado en 3 competidores clave" competitorCount={3} />);
+    expect(screen.getByText("Basado en 3 competidores clave")).toHaveClass("text-brand-text");
+  });
 });

@@ -69,7 +69,7 @@ export function ConfirmDialog({
             <span className="text-text-secondary">→</span>
             <div className="text-right">
               <p className="text-xs uppercase text-success-dark">Recomendado</p>
-              <p className="text-lg font-semibold text-brand-primary">{newPrice}</p>
+              <p className="text-lg font-semibold text-brand-text">{newPrice}</p>
             </div>
           </div>
 

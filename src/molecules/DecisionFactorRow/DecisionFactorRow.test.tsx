@@ -17,6 +17,11 @@ describe("DecisionFactorRow", () => {
     expect(screen.getByText("Sensibilidad del volumen a cambios de precio.")).toBeInTheDocument();
   });
 
+  it("defaults statusText to text-brand-text", () => {
+    render(<DecisionFactorRow label="Elasticidad" statusText="Alta" value={38.4} description="x" />);
+    expect(screen.getByText("Alta")).toHaveClass("text-brand-text");
+  });
+
   it("applies statusClassName to statusText when passed", () => {
     render(
       <DecisionFactorRow

@@ -26,6 +26,13 @@ describe("Button", () => {
     expect(screen.getByText("Restablecer a Actual")).not.toHaveClass("rounded-full");
   });
 
+  it("the 'text' variant uses text-brand-text (AA-safe small brand text), not text-brand-primary", () => {
+    render(<Button variant="text">Restablecer a Actual</Button>);
+    const button = screen.getByText("Restablecer a Actual");
+    expect(button).toHaveClass("text-brand-text");
+    expect(button).not.toHaveClass("text-brand-primary");
+  });
+
   it("the 'primary' variant (default) does have rounded-full", () => {
     render(<Button>Actualizar datos</Button>);
     expect(screen.getByText("Actualizar datos")).toHaveClass("rounded-full");

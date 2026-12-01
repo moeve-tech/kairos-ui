@@ -42,7 +42,7 @@ export function PriceRangeSlider({
           </p>
         </div>
         <div className="text-right">
-          <p className="text-sm text-brand-primary">RECOMENDADO</p>
+          <p className="text-sm text-brand-text">RECOMENDADO</p>
           <p className="text-2xl font-semibold text-brand-primary">
             {currencyFormatter(recommendedPrice)}
           </p>

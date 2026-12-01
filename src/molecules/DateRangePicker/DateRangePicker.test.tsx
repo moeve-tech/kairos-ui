@@ -387,6 +387,12 @@ describe("DateRangePicker - clear and labels", () => {
     expect(screen.queryByRole("button", { name: "Limpiar" })).not.toBeInTheDocument();
   });
 
+  it("paints Limpiar with text-brand-text", () => {
+    setup({ startDate: "2026-11-12", endDate: "2026-11-16" });
+    openPicker();
+    expect(screen.getByRole("button", { name: "Limpiar" })).toHaveClass("text-brand-text");
+  });
+
   it("clears the range through the single onChange callback and closes", () => {
     const { onChange } = setup({ startDate: "2026-11-12", endDate: "2026-11-16" });
     openPicker();

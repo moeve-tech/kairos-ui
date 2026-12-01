@@ -154,6 +154,12 @@ module.exports = {
 - In the `Sidebar` the logo is white (`text-brand-logo` = `#ffffff`) on the dark brand sidebar.
 - Use `text-brand-text` (not `text-brand-primary`) for small brand-colored text: it is darkened to clear 4.5:1 on white.
 
+### `brand.text` token
+
+`brand.text` is the colour for SMALL brand-coloured text (text buttons, links, labels). The default preset defines it equal to `brand.primary` (`#006395`), so nothing changes visually; the red preset darkens it (78% red over black) to clear AA (4.5:1) on white. Kairos components use `text-brand-text` for small brand text; `text-brand-primary` stays on icons, backgrounds, borders, focus rings, the `Logo` accent and large text.
+
+Since 0.7.1: consumers that override `.text-brand-primary` in their own CSS (e.g. the "fluxer" brand in redisplay-admin's `globals.css`) must add the same override for `.text-brand-text` when upgrading, or small brand text will keep the default colour.
+
 ### Typography (Moeve Sans)
 
 The preset's `font-sans` matches moeve.es: `"Moeve Sans", moevelight, "Century Gothic", Helvetica, Arial, sans-serif` (see `src/tokens/typography.ts`).

@@ -26,4 +26,26 @@ describe("tailwind.brand-preset", () => {
     expect(result.css).toContain("--brand-primary-rgb: 213 43 30");
     expect(result.css).toMatch(/\.bg-brand-primary\s*{[^}]*rgb\(var\(--brand-primary-rgb\) \/ var\(--tw-bg-opacity/);
   });
+
+  it("default preset alone compiles text-brand-text to the same hex as brand.primary", async () => {
+    const result = await postcss([
+      tailwind({
+        presets: [uiPreset],
+        content: [{ raw: '<div class="text-brand-text"></div>' }],
+        corePlugins: { preflight: false },
+      } as never),
+    ]).process("@tailwind utilities;", { from: undefined });
+    expect(result.css).toMatch(/\.text-brand-text\s*{[^}]*rgb\(0 99 149 \/ var\(--tw-text-opacity/);
+  });
+
+  it("with the red preset, text-brand-text compiles to the darkened color-mix", async () => {
+    const result = await postcss([
+      tailwind({
+        presets: [uiPreset, brandPreset],
+        content: [{ raw: '<div class="text-brand-text"></div>' }],
+        corePlugins: { preflight: false },
+      } as never),
+    ]).process("@tailwind utilities;", { from: undefined });
+    expect(result.css).toMatch(/\.text-brand-text\s*{[^}]*color-mix\(in srgb, rgb\(var\(--brand-primary-rgb\)\) 78%, black\)/);
+  });
 });

@@ -13,7 +13,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-brand-primary text-white shadow-card hover:bg-brand-sidebarHover disabled:opacity-50 disabled:cursor-not-allowed",
   ghost:
     "bg-surface-muted text-text-primary hover:bg-border disabled:opacity-50 disabled:cursor-not-allowed",
-  text: "bg-transparent text-brand-primary hover:underline disabled:opacity-50 disabled:cursor-not-allowed p-0",
+  text: "bg-transparent text-brand-text hover:underline disabled:opacity-50 disabled:cursor-not-allowed p-0",
 };
 
 /**
