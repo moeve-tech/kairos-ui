@@ -13,7 +13,7 @@
 //                 (SegmentedTabs, NavItem, StatTile, DecisionFactorRow,
 //                  CompetitorRow, PriceRangeSlider, MiniMapCard,
 //                  WeekdayPicker, SelectableCard, FileDropzone,
-//                  DateRangePicker, TimeRangePicker, Select)
+//                  DateRangePicker, TimeRangePicker, Select, TextField)
 //   organisms/  - compose molecule(s)/atom(s) into a full screen section
 //                 (Sidebar, TopBar, ConfirmDialog)
 //
@@ -49,6 +49,7 @@ export * from "./molecules/FileDropzone/FileDropzone";
 export * from "./molecules/DateRangePicker/DateRangePicker";
 export * from "./molecules/TimeRangePicker/TimeRangePicker";
 export * from "./molecules/Select/Select";
+export * from "./molecules/TextField/TextField";
 
 // organisms
 export * from "./organisms/Sidebar/Sidebar";

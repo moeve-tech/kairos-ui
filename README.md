@@ -64,6 +64,27 @@ import { Select } from "@moeve-ui/ui";
 - `error` (message) turns the border red, sets `aria-invalid`, is linked via `aria-describedby` and the message has `role="alert"` so screen readers announce it; `hint` is helper text shown when there is no error.
 - Every native select attribute is forwarded (`value`, `defaultValue`, `onChange`, `name`, `required`, `disabled`, `id`...), except `size`. `onValueChange(value)` is a shortcut over `onChange`.
 
+## `TextField`
+
+A native `<input>` twin of `Select`: same `rounded-xl` border, focus ring, label and message layout. Full width by default; `className` goes on the wrapper.
+
+```tsx
+import { TextField } from "@moeve-ui/ui";
+
+<TextField label="Correo" type="email" value={email} onValueChange={setEmail} error={emailError} />
+<TextField label="Placa" type="search" hint="Presiona Enter para buscar." leading={<SearchIcon />} />
+<TextField
+  label="Contraseña"
+  type={visible ? "text" : "password"}
+  trailing={<button type="button" onClick={toggle}>Mostrar</button>}
+/>
+```
+
+- Every native input attribute is forwarded to the `<input>` (`type`, `value`, `defaultValue`, `onChange`, `placeholder`, `min`/`max`, `inputMode`, `autoComplete`, `aria-*`...), except `size`. `onValueChange(value)` is a shortcut over `onChange`.
+- `label` is linked with `htmlFor`; without it pass `aria-label`. `error` sets `aria-invalid`, is linked via `aria-describedby` and has `role="alert"`; `hint` is shown only when there is no error.
+- Height is fixed at 46px (the same as `Select`) also for `type="date"` and `type="search"`, so they align in a filter bar. Use `items-start` on the row so a hint appearing under one field does not move the others.
+- `leading` (decorative, not clickable) and `trailing` (can be a button) render inside the control and add the matching padding.
+
 ## Client-side navigation (`linkComponent`)
 
 `Sidebar` (and `NavItem`) render plain `<a href>` by default, which makes a full page load on every click. The library does not depend on any router; to navigate client-side, pass your router's link component through the optional `linkComponent` prop (types `NavLinkComponent` / `NavLinkProps` are exported):
@@ -112,6 +133,26 @@ module.exports = {
   // ...
 };
 ```
+
+### Dynamic brand preset (red variant)
+
+An opt-in second preset with the red brand Redisplay web uses. The accent comes from the CSS variable `--brand-primary-rgb` (default `213 43 30`, declared on `:root` by the preset itself), so an app can override it at runtime for another brand.
+
+```js
+// tailwind.config.js
+const uiPreset = require("@moeve-ui/ui/tailwind.preset");
+const brandPreset = require("@moeve-ui/ui/tailwind.brand-preset");
+
+module.exports = {
+  presets: [uiPreset, brandPreset], // brandPreset last: it overrides
+  content: ["./src/**/*.{ts,tsx}", "./node_modules/@moeve-ui/ui/dist/**/*.{js,mjs}"],
+};
+```
+
+- It is additive: the default preset is unchanged. It overrides `brand`, `surface`, `text`, `success`, `border` and `boxShadow.card`.
+- `surface.page` becomes white, so the app must put a `bg-surface-subtle` canvas behind white cards (Redisplay does it in its AppShell).
+- In the `Sidebar` the logo is white (`text-brand-logo` = `#ffffff`) on the dark brand sidebar.
+- Use `text-brand-text` (not `text-brand-primary`) for small brand-colored text: it is darkened to clear 4.5:1 on white.
 
 ### Typography (Moeve Sans)
 
