@@ -31,7 +31,7 @@ What I **couldn't** verify: that the tests actually pass (`vitest run`), or that
 src/
 ├── atoms/       Avatar, Badge, Button, Card, ProgressBar
 ├── molecules/   SegmentedTabs, NavItem, StatTile, DecisionFactorRow,
-│                CompetitorRow, PriceRangeSlider, MiniMapCard
+│                CompetitorRow, PriceRangeSlider, MiniMapCard, Select
 └── organisms/   Sidebar, TopBar, ConfirmDialog
 ```
 
@@ -42,6 +42,27 @@ src/
 `tokens/` and `icons/` are deliberately left out of this hierarchy - they aren't "components" in the Atomic Design sense (they have no visual composition of their own; they're the raw materials the atoms/molecules/organisms consume).
 
 **This doesn't contradict Fractal Component Design (FCD)**: each component still lives in its own self-contained file, with the same shape (props interface + responsibility comment + the component), regardless of which folder it's in - the only thing that changed is that folder now also documents its composition tier. See `../kairos-frontend/ARCHITECTURE.md` for the rest of the principles (SOLID, Clean Code) with examples.
+
+## `Select`
+
+A native `<select>` with the library's field look (rounded-xl, border, brand focus ring, chevron), so every select in every app looks the same. It stays native: keyboard, screen readers and the OS picker on mobile come for free. One size (`p-3 text-sm`), full width of its container by default; `className` goes on the wrapper, so limit the width there.
+
+```tsx
+import { Select } from "@moeve-ui/ui";
+
+<Select
+  label="Cliente"
+  className="w-56"
+  value={clientId}
+  onValueChange={setClientId}
+  options={[{ value: "", label: "Todos los clientes" }, ...(clients ?? []).map((c) => ({ value: c.id, label: c.name }))]}
+/>
+```
+
+- Options come from `options` (`{ value, label, disabled? }[]`) or from `<option>` children (both can be combined; `options` render first).
+- `label` is optional and linked with `htmlFor`; without it pass `aria-label`.
+- `error` (message) turns the border red, sets `aria-invalid` and is linked via `aria-describedby`; `hint` is helper text shown when there is no error.
+- Every native select attribute is forwarded (`value`, `defaultValue`, `onChange`, `name`, `required`, `disabled`, `id`...), except `size`. `onValueChange(value)` is a shortcut over `onChange`.
 
 ## Client-side navigation (`linkComponent`)
 

@@ -72,3 +72,30 @@ export const NoDelta: Story = {
     </div>
   ),
 };
+
+/** Narrow cards (180/250/350px): long values must shrink/wrap, never get clipped. */
+export const NarrowLongValues: Story = {
+  args: {
+    icon: <WalletIcon className="size-8" />,
+    label: "Ventas del periodo",
+    value: "$1,250,135.42",
+    unit: "MXN",
+    delta: "Promedio del periodo",
+  },
+  render: (args) => (
+    <div className="flex flex-wrap items-start gap-4">
+      <div className="w-[180px]">
+        <StatTile {...args} />
+      </div>
+      <div className="w-[180px]">
+        <StatTile {...args} icon={<FuelIcon className="size-8" />} label="Cargas" value="4,349" unit="cargas" />
+      </div>
+      <div className="w-[250px]">
+        <StatTile {...args} />
+      </div>
+      <div className="w-[350px]">
+        <StatTile {...args} />
+      </div>
+    </div>
+  ),
+};

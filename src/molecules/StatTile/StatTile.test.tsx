@@ -24,4 +24,29 @@ describe("StatTile", () => {
     rerender(<StatTile icon={<span>ico</span>} label="X" value="1" progressValue={0} />);
     expect(container.querySelector(".rounded-full.bg-border")).toBeInTheDocument();
   });
+
+  // jsdom computes no layout: these assert structure/classes that guard against clipping, not pixels.
+  describe("narrow card safeguards", () => {
+    it("makes the card an inline-size container so value sizes follow the card width", () => {
+      const { container } = render(<StatTile icon={<span>ico</span>} label="X" value="1" />);
+      expect(container.firstElementChild?.className).toContain("[container-type:inline-size]");
+    });
+
+    it("sizes value and unit with clamp() in cqi and lets them wrap instead of clipping", () => {
+      render(<StatTile icon={<span>ico</span>} label="X" value="$1,250,135.42" unit="MXN" />);
+      const value = screen.getByText("$1,250,135.42");
+      const unit = screen.getByText("MXN");
+      expect(value.className).toContain("cqi");
+      expect(value.className).toContain("[overflow-wrap:anywhere]");
+      expect(unit.className).toContain("cqi");
+      expect(value.parentElement?.className).toContain("flex-wrap");
+    });
+
+    it("lets the delta badge shrink to the card and wrap its text", () => {
+      render(<StatTile icon={<span>ico</span>} label="X" value="1" delta="Promedio del periodo" />);
+      const badge = screen.getByText("Promedio del periodo");
+      expect(badge.className).toContain("max-w-full");
+      expect(badge.className).not.toContain("whitespace-nowrap");
+    });
+  });
 });
