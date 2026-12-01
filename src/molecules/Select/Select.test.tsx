@@ -53,6 +53,18 @@ describe("Select", () => {
     expect(select.value).toBe("a");
   });
 
+  it("indicates focus with a 1px brand border, no ring; an error keeps its danger border", () => {
+    const { unmount } = render(<Select label="Cliente" options={OPTIONS} />);
+    let select = screen.getByLabelText("Cliente");
+    expect(select).toHaveClass("border-border", "focus:border-brand-primary");
+    expect(select.className).not.toMatch(/ring/);
+    unmount();
+    render(<Select label="Cliente" options={OPTIONS} error="Mal" />);
+    select = screen.getByLabelText("Cliente");
+    expect(select).toHaveClass("border-danger");
+    expect(select).not.toHaveClass("focus:border-brand-primary");
+  });
+
   it("sets aria-invalid and links the error message through aria-describedby", () => {
     render(<Select label="Cliente" options={OPTIONS} error="Selecciona un cliente" hint="Ignorado" />);
     const select = screen.getByLabelText("Cliente");

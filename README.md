@@ -45,7 +45,7 @@ src/
 
 ## `Select`
 
-A native `<select>` with the library's field look (rounded-xl, border, brand focus ring, chevron), so every select in every app looks the same. It stays native: keyboard, screen readers and the OS picker on mobile come for free. One size (`p-3 text-sm`), full width of its container by default; `className` goes on the wrapper, so limit the width there.
+A native `<select>` with the library's field look (rounded-xl, border, 1px brand-colour focus border, chevron), so every select in every app looks the same. It stays native: keyboard, screen readers and the OS picker on mobile come for free. One size (`p-3 text-sm`), full width of its container by default; `className` goes on the wrapper, so limit the width there.
 
 ```tsx
 import { Select } from "@moeve-ui/ui";
@@ -66,7 +66,7 @@ import { Select } from "@moeve-ui/ui";
 
 ## `TextField`
 
-A native `<input>` twin of `Select`: same `rounded-xl` border, focus ring, label and message layout. Full width by default; `className` goes on the wrapper.
+A native `<input>` twin of `Select`: same `rounded-xl` border, 1px brand-colour focus border, label and message layout. Full width by default; `className` goes on the wrapper.
 
 ```tsx
 import { TextField } from "@moeve-ui/ui";

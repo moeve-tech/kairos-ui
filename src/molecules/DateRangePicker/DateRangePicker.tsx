@@ -319,7 +319,7 @@ export function DateRangePicker({
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
         onClick={handleTriggerClick}
-        className="flex-1 rounded-xl px-4 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
+        className="flex-1 rounded-xl px-4 py-2.5 text-left focus-visible:outline-none"
       >
         <span className="block text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">{fieldLabel}</span>
         <span className={`block text-sm ${text ? "text-text-primary" : "text-text-tertiary"}`}>{text || placeholder}</span>
@@ -331,7 +331,7 @@ export function DateRangePicker({
     <div ref={wrapperRef} className={`relative ${open ? "z-50" : ""} ${className}`.trim()}>
       <div
         className={`flex items-stretch rounded-xl border bg-white transition-colors ${
-          open ? "border-brand-primary" : "border-border"
+          open ? "border-brand-primary" : "border-border focus-within:border-brand-primary"
         }`}
       >
         {renderField(startLabel, shownStart)}

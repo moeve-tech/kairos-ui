@@ -25,6 +25,18 @@ describe("TextField", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it("indicates focus with a 1px brand border, no ring; an error keeps its danger border", () => {
+    const { unmount } = render(<TextField label="Correo" />);
+    let input = screen.getByLabelText("Correo");
+    expect(input).toHaveClass("border-border", "focus:border-brand-primary");
+    expect(input.className).not.toMatch(/ring/);
+    unmount();
+    render(<TextField label="Correo" error="Mal" />);
+    input = screen.getByLabelText("Correo");
+    expect(input).toHaveClass("border-danger");
+    expect(input).not.toHaveClass("focus:border-brand-primary");
+  });
+
   it("announces the error and links it to the input", () => {
     render(<TextField label="Correo" error="Correo inválido" aria-describedby="extra" />);
     const input = screen.getByLabelText("Correo");

@@ -19,7 +19,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 
 /**
  * Native `<input>` with the same look as `Select` (`rounded-xl`, same border,
- * same focus ring, same label/message layout). Every native input attribute
+ * same 1px brand focus border, same label/message layout). Every native input attribute
  * (`type`, `value`, `min`, `inputMode`, `aria-*`...) is forwarded to the input.
  *
  * Height is explicit (`h-[2.875rem]` = 46px = `Select`'s `p-3` + 20px line +
@@ -72,9 +72,9 @@ export function TextField({
           onChange={handleChange}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`h-[2.875rem] w-full rounded-xl border bg-white px-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary focus-visible:ring-2 focus-visible:ring-brand-primary disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-tertiary ${
+          className={`h-[2.875rem] w-full rounded-xl border bg-white px-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-tertiary ${
             leading ? "pl-10" : ""
-          } ${trailing ? "pr-11" : ""} ${error ? "border-danger" : "border-border"}`.replace(/\s+/g, " ")}
+          } ${trailing ? "pr-11" : ""} ${error ? "border-danger" : "border-border focus:border-brand-primary"}`.replace(/\s+/g, " ")}
         />
         {trailing && <span className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center">{trailing}</span>}
       </div>

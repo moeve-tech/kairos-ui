@@ -71,8 +71,8 @@ export function Select({
           onChange={handleChange}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`w-full appearance-none rounded-xl border bg-white p-3 pr-10 text-sm text-text-primary outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-tertiary ${
-            error ? "border-danger" : "border-border"
+          className={`w-full appearance-none rounded-xl border bg-white p-3 pr-10 text-sm text-text-primary outline-none transition-colors disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-tertiary ${
+            error ? "border-danger" : "border-border focus:border-brand-primary"
           }`}
         >
           {options?.map((option) => (
