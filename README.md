@@ -43,6 +43,19 @@ src/
 
 **This doesn't contradict Fractal Component Design (FCD)**: each component still lives in its own self-contained file, with the same shape (props interface + responsibility comment + the component), regardless of which folder it's in - the only thing that changed is that folder now also documents its composition tier. See `../kairos-frontend/ARCHITECTURE.md` for the rest of the principles (SOLID, Clean Code) with examples.
 
+## Client-side navigation (`linkComponent`)
+
+`Sidebar` (and `NavItem`) render plain `<a href>` by default, which makes a full page load on every click. The library does not depend on any router; to navigate client-side, pass your router's link component through the optional `linkComponent` prop (types `NavLinkComponent` / `NavLinkProps` are exported):
+
+```tsx
+import Link from "next/link";
+import { Sidebar } from "@moeve-ui/ui";
+
+<Sidebar navItems={navItems} user={user} linkComponent={Link} />
+```
+
+It receives `href`, `className`, `onClick` and `children`. Omit it and the output is unchanged.
+
 ## Tests
 
 Each component has its test right next to it (`Badge.tsx` + `Badge.test.tsx` in the same folder) using [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/react). What actually matters about each one was tested: what it renders, which classes it applies based on its props/variants, and that callbacks (`onClick`, `onChange`, etc.) fire with the correct arguments - no giant snapshots, no testing internal implementation.

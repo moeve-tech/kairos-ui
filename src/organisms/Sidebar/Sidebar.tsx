@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ReactNode, ChangeEvent } from "react";
 import { NavItem } from "../../molecules/NavItem/NavItem";
+import type { NavLinkComponent } from "../../molecules/NavItem/NavItem";
 import { Avatar } from "../../atoms/Avatar/Avatar";
 import { BoltIcon, MapPinIcon, ChevronDownIcon, UserCircleIcon, LogOutIcon, MenuIcon, XIcon } from "../../icons";
 
@@ -40,6 +41,8 @@ export interface SidebarProps {
   navItems: SidebarNavItem[];
   user: SidebarUser;
   onLogout?: () => void;
+  /** Optional (default `"a"`): router link component for nav entries, e.g. next/link's `Link`, so they navigate client-side instead of reloading the page. */
+  linkComponent?: NavLinkComponent;
 }
 
 /**
@@ -67,6 +70,7 @@ export function Sidebar({
   navItems,
   user,
   onLogout,
+  linkComponent,
 }: SidebarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
@@ -111,6 +115,7 @@ export function Sidebar({
             active={item.active}
             href={item.href}
             onClick={closeMobile}
+            linkComponent={linkComponent}
           />
         ))}
       </nav>

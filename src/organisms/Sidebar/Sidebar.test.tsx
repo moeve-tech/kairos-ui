@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { Sidebar } from "./Sidebar";
+import type { NavLinkProps } from "../../molecules/NavItem/NavItem";
 
 const STATIONS = [
   { id: "EST-001", label: "Monterrey - Estación Central" },
@@ -147,6 +148,43 @@ describe("Sidebar", () => {
       fireEvent.click(screen.getByLabelText("Abrir menú"));
       const drawer = screen.getByTestId("sidebar-mobile-backdrop").parentElement as HTMLElement;
       fireEvent.click(within(drawer).getByText("Pricing"));
+      expect(screen.queryByTestId("sidebar-mobile-backdrop")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("linkComponent", () => {
+    const TestLink = ({ href, className, onClick, children }: NavLinkProps) => (
+      <a data-test-link="true" href={href} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+    const TWO_ITEMS = [
+      { key: "a", label: "Alpha", icon: <span>a</span>, href: "/alpha" },
+      { key: "b", label: "Beta", icon: <span>b</span>, href: "/beta" },
+    ];
+    const user = { name: "Admin User", role: "Supervisor" };
+
+    it("renders every nav item with the given linkComponent", () => {
+      render(<Sidebar navItems={TWO_ITEMS} user={user} linkComponent={TestLink} />);
+      const links = within(screen.getByRole("navigation")).getAllByRole("link");
+      expect(links).toHaveLength(2);
+      links.forEach((link) => expect(link).toHaveAttribute("data-test-link", "true"));
+      expect(links[0]).toHaveAttribute("href", "/alpha");
+      expect(links[1]).toHaveAttribute("href", "/beta");
+    });
+
+    it("renders plain anchors when linkComponent is not passed", () => {
+      render(<Sidebar navItems={TWO_ITEMS} user={user} />);
+      const links = within(screen.getByRole("navigation")).getAllByRole("link");
+      links.forEach((link) => expect(link).not.toHaveAttribute("data-test-link"));
+    });
+
+    it("still closes the mobile drawer when a custom-link item is clicked", () => {
+      render(<Sidebar navItems={TWO_ITEMS} user={user} linkComponent={TestLink} />);
+      fireEvent.click(screen.getByLabelText("Abrir menú"));
+      expect(screen.getByTestId("sidebar-mobile-backdrop")).toBeInTheDocument();
+      const drawerNav = within(screen.getByTestId("sidebar-mobile-backdrop").parentElement as HTMLElement).getByRole("navigation");
+      fireEvent.click(within(drawerNav).getByText("Alpha"));
       expect(screen.queryByTestId("sidebar-mobile-backdrop")).not.toBeInTheDocument();
     });
   });
