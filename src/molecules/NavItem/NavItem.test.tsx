@@ -86,4 +86,32 @@ describe("NavItem", () => {
     const props: NavLinkProps = { href: "/x" };
     expect([asComponent, asIntrinsic, props]).toHaveLength(3);
   });
+
+  describe("badge", () => {
+    const renderBadge = (badge?: number | string | null) =>
+      render(<NavItem icon={<span>ico</span>} label="Bandeja" badge={badge} />);
+
+    it.each([undefined, null, 0, ""])("renders nothing for %j", (badge) => {
+      renderBadge(badge);
+      expect(screen.queryByTestId("nav-item-badge")).not.toBeInTheDocument();
+    });
+
+    it("shows the number, read together with the label", () => {
+      renderBadge(3);
+      expect(screen.getByTestId("nav-item-badge")).toHaveTextContent("3");
+      expect(screen.getByRole("link", { name: /Bandeja 3$/ })).toBeInTheDocument();
+    });
+
+    it("shows 99 as is and caps above 99 as 99+", () => {
+      const { rerender } = renderBadge(99);
+      expect(screen.getByTestId("nav-item-badge")).toHaveTextContent(/^99$/);
+      rerender(<NavItem icon={<span>ico</span>} label="Bandeja" badge={100} />);
+      expect(screen.getByTestId("nav-item-badge")).toHaveTextContent(/^99\+$/);
+    });
+
+    it("renders a non-empty string badge as given", () => {
+      renderBadge("Nuevo");
+      expect(screen.getByTestId("nav-item-badge")).toHaveTextContent("Nuevo");
+    });
+  });
 });

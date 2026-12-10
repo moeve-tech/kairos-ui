@@ -16,6 +16,8 @@ export interface SidebarNavItem {
   icon: ReactNode;
   active?: boolean;
   href?: string;
+  /** Optional count pill (hidden for 0/empty, "99+" above 99). See NavItem. */
+  badge?: number | string | null;
 }
 
 export interface SidebarUser {
@@ -114,6 +116,7 @@ export function Sidebar({
             label={item.label}
             active={item.active}
             href={item.href}
+            badge={item.badge}
             onClick={closeMobile}
             linkComponent={linkComponent}
           />

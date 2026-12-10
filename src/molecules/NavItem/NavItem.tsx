@@ -24,6 +24,20 @@ export interface NavItemProps {
   onClick?: () => void;
   /** Optional (default `"a"`): pass e.g. next/link's `Link` for client-side navigation. */
   linkComponent?: NavLinkComponent;
+  /**
+   * Optional count pill aligned to the right of the row. Nothing is rendered
+   * for undefined, null, 0 or "". Numbers above 99 show as "99+". The text is
+   * plain content of the link, so it is read together with the label.
+   */
+  badge?: number | string | null;
+}
+
+const BADGE_MAX = 99;
+
+function formatBadge(badge: NavItemProps["badge"]): string | null {
+  if (badge === undefined || badge === null || badge === 0 || badge === "") return null;
+  if (typeof badge === "number") return badge > BADGE_MAX ? `${BADGE_MAX}+` : String(badge);
+  return badge;
 }
 
 /**
@@ -37,7 +51,9 @@ export function NavItem({
   href = "#",
   onClick,
   linkComponent: LinkComponent = "a",
+  badge,
 }: NavItemProps) {
+  const badgeText = formatBadge(badge);
   return (
     <LinkComponent
       href={href}
@@ -48,6 +64,16 @@ export function NavItem({
     >
       {icon}
       {label}
+      {badgeText !== null && (
+        <span
+          data-testid="nav-item-badge"
+          className={`ml-auto min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-bold ${
+            active ? "bg-white/25 text-white" : "bg-brand-accent text-white"
+          }`}
+        >
+          {badgeText}
+        </span>
+      )}
     </LinkComponent>
   );
 }

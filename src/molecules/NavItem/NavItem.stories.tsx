@@ -29,3 +29,12 @@ export const Active: Story = {
     </div>
   ),
 };
+
+export const WithBadge: Story = {
+  args: { icon: <BoltIcon className="size-5" />, label: "Bandeja", badge: 3 },
+  render: (args) => (
+    <div className="w-64">
+      <NavItem {...args} />
+    </div>
+  ),
+};

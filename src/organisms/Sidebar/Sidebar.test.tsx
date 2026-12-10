@@ -188,4 +188,19 @@ describe("Sidebar", () => {
       expect(screen.queryByTestId("sidebar-mobile-backdrop")).not.toBeInTheDocument();
     });
   });
+
+  it("passes navItem.badge through to the row (hidden for 0)", () => {
+    render(
+      <Sidebar
+        navItems={[
+          { key: "inbox", label: "Bandeja", icon: <span>ico</span>, badge: 120 },
+          { key: "other", label: "Otra", icon: <span>ico</span>, badge: 0 },
+        ]}
+        user={{ name: "Admin", role: "Supervisor" }}
+      />,
+    );
+    const badges = screen.getAllByTestId("nav-item-badge");
+    expect(badges.length).toBeGreaterThan(0);
+    badges.forEach((b) => expect(b).toHaveTextContent("99+"));
+  });
 });
